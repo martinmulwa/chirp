@@ -1,0 +1,484 @@
+/* Developed by MULWA */
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Chirp — Playful Cartoon Sketchbook Design System
+ * Warm ivory dotted notebook paper & cozy midnight slate dark mode,
+ * joyful sakura/yuzu/sky/mint/lavender marker accents, crisp soft ink borders,
+ * playful rounded Fredoka display face + readable Nunito body + JetBrains Mono numerals.
+ */
+:root {
+  --hw-bg: #fffdf8;
+  --hw-bg-soft: #faf5ec;
+  --hw-surface: #ffffff;
+  --hw-surface-alt: #f8f3eb;
+  --hw-border: #e7dfd1;
+  --hw-border-lip: #d2c7b4;
+  --hw-ink: #24283e;
+  --hw-ink-muted: #5d6278;
+  --hw-ink-outline: #2b2f4a;
+  --hw-doodle-ink: #2b2f4a;
+
+  /* Primary Charcoal Ink */
+  --hw-primary: #2b2f4a;
+  --hw-primary-hover: #3b4062;
+  --hw-primary-ink: #fffdf8;
+
+  /* Vibrant Marker Accents (balanced 60-30-10 over clean paper canvas) */
+  --hw-green: #10b981;
+  --hw-green-lip: #059669;
+  --hw-green-soft: #e6fbf2;
+  --hw-green-ink: #046c4e;
+
+  --hw-blow: #2f80ed;
+  --hw-blow-lip: #1d64c8;
+  --hw-blow-soft: #eaf3ff;
+  --hw-blow-ink: #1a4ea0;
+
+  --hw-draw: #ff5a7e;
+  --hw-draw-lip: #e03c62;
+  --hw-draw-soft: #ffecf1;
+  --hw-draw-ink: #b81d45;
+
+  --hw-sun: #ffb703;
+  --hw-sun-lip: #e09a00;
+  --hw-sun-soft: #fff6d9;
+  --hw-sun-ink: #8a5b00;
+
+  --hw-mint: #10b981;
+  --hw-mint-soft: #e6fbf2;
+
+  --hw-lav: #8b5cf6;
+  --hw-lav-lip: #7040e0;
+  --hw-lav-soft: #f2ecff;
+  --hw-lav-ink: #5528b8;
+
+  --hw-pink: #ff6fa3;
+  --hw-pink-soft: #ffeef5;
+
+  --hw-peach: #ff8a4c;
+  --hw-peach-lip: #e56d2c;
+  --hw-peach-soft: #fff1e8;
+  --hw-orange: #ff8a4c;
+
+  --hw-canvas-bg: #faf5ec;
+  --hw-dot: rgba(43, 47, 74, 0.08);
+  --hw-dot-2: transparent;
+}
+
+.dark {
+  --hw-bg: #141726;
+  --hw-bg-soft: #1a1e30;
+  --hw-surface: #1d2236;
+  --hw-surface-alt: #242a42;
+  --hw-border: #303754;
+  --hw-border-lip: #464f75;
+  --hw-ink: #f7f4ee;
+  --hw-ink-muted: #adb2c9;
+  --hw-ink-outline: #e9e2d5;
+  --hw-doodle-ink: #d5dbf0;
+
+  --hw-primary: #ff7aa2;
+  --hw-primary-hover: #ff6190;
+  --hw-primary-ink: #1a1625;
+
+  --hw-green: #22d39a;
+  --hw-green-lip: #10b981;
+  --hw-green-soft: #112e28;
+  --hw-green-ink: #7ff0c6;
+
+  --hw-blow: #54a0ff;
+  --hw-blow-lip: #2f80ed;
+  --hw-blow-soft: #162845;
+  --hw-blow-ink: #a3cbff;
+
+  --hw-draw: #ff7597;
+  --hw-draw-lip: #ff527c;
+  --hw-draw-soft: #361c2b;
+  --hw-draw-ink: #ffb3c6;
+
+  --hw-sun: #ffc93c;
+  --hw-sun-lip: #e8ad12;
+  --hw-sun-soft: #332914;
+  --hw-sun-ink: #ffe184;
+
+  --hw-mint: #22d39a;
+  --hw-mint-soft: #112e28;
+
+  --hw-lav: #a78bfa;
+  --hw-lav-lip: #8b5cf6;
+  --hw-lav-soft: #261f42;
+  --hw-lav-ink: #d1c1ff;
+
+  --hw-pink: #ff85b3;
+  --hw-pink-soft: #351b2d;
+
+  --hw-peach: #ffa06b;
+  --hw-peach-lip: #ff8240;
+  --hw-peach-soft: #332118;
+  --hw-orange: #ffa06b;
+
+  --hw-canvas-bg: #181c2e;
+  --hw-dot: rgba(247, 244, 238, 0.06);
+}
+
+@layer base {
+  html {
+    font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--hw-bg);
+    color: var(--hw-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.55;
+    background-color: var(--hw-bg);
+    background-image: radial-gradient(var(--hw-dot) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    color: var(--hw-ink);
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Fredoka', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.004em;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, select, input {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hw-pink);
+    outline-offset: 2px;
+  }
+}
+
+/* Minimalist Chibi Sketchbook Controls — crisp flat ink borders, zero heavy shadows */
+@layer components {
+  .hw-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: 'Fredoka', 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    border-radius: 14px;
+    border: 1.5px solid var(--hw-border);
+    transition:
+      transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hw-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .hw-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .hw-btn-primary,
+  .hw-btn-sun {
+    background-color: var(--hw-primary);
+    color: var(--hw-primary-ink);
+    border-color: var(--hw-primary);
+  }
+
+  .hw-btn-primary:hover:not(:disabled),
+  .hw-btn-sun:hover:not(:disabled) {
+    background-color: var(--hw-primary-hover);
+    border-color: var(--hw-primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .hw-btn-green,
+  .hw-btn-mint {
+    background-color: var(--hw-green);
+    color: #ffffff;
+    border-color: var(--hw-green);
+  }
+
+  .hw-btn-green:hover:not(:disabled),
+  .hw-btn-mint:hover:not(:disabled) {
+    background-color: var(--hw-green-lip);
+    border-color: var(--hw-green-lip);
+  }
+
+  .hw-btn-blow {
+    background-color: var(--hw-blow);
+    color: #ffffff;
+    border-color: var(--hw-blow);
+  }
+
+  .hw-btn-blow:hover:not(:disabled) {
+    background-color: var(--hw-blow-lip);
+    border-color: var(--hw-blow-lip);
+  }
+
+  .hw-btn-draw {
+    background-color: var(--hw-draw);
+    color: #ffffff;
+    border-color: var(--hw-draw);
+  }
+
+  .hw-btn-draw:hover:not(:disabled) {
+    background-color: var(--hw-draw-lip);
+    border-color: var(--hw-draw-lip);
+  }
+
+  .hw-btn-gold {
+    background-color: var(--hw-sun);
+    color: #2b2100;
+    border-color: var(--hw-sun);
+  }
+
+  .hw-btn-lav {
+    background-color: var(--hw-lav);
+    color: #ffffff;
+    border-color: var(--hw-lav);
+  }
+
+  .hw-btn-pink {
+    background-color: var(--hw-pink);
+    color: #ffffff;
+    border-color: var(--hw-pink);
+  }
+
+  .hw-btn-peach {
+    background-color: var(--hw-peach);
+    color: #ffffff;
+    border-color: var(--hw-peach);
+  }
+
+  .hw-btn-surface {
+    background-color: var(--hw-surface);
+    color: var(--hw-ink);
+    border-color: var(--hw-border);
+  }
+
+  .hw-btn-surface:hover:not(:disabled) {
+    background-color: var(--hw-surface-alt);
+    border-color: var(--hw-pink);
+  }
+
+  /* Airy Sketchbook Paper Cards (single flat elevation, gentle playful radii) */
+  .hw-panel {
+    background-color: var(--hw-surface);
+    border: 1.5px solid var(--hw-border);
+    border-radius: 18px;
+  }
+
+  .hw-panel-ink {
+    background-color: var(--hw-surface);
+    border: 1.5px solid var(--hw-border);
+    border-radius: 22px;
+  }
+
+  .hw-art-frame {
+    border: 1.5px dashed var(--hw-border-lip);
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: #fdf9ed;
+  }
+
+  .dark .hw-art-frame {
+    border-color: var(--hw-border-lip);
+    background-color: #fdf9ed;
+  }
+
+  /* Pastel marker header underline (playful minimalist stationery ribbon) */
+  .hw-header-ribbon {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      #ff6fa3 0%,
+      #ffb703 28%,
+      #10b981 54%,
+      #2f80ed 78%,
+      #8b5cf6 100%
+    );
+  }
+
+  /* Winding path node — cheerful flat pastel circular sticker node */
+  .duo-node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 9999px;
+    border-style: solid;
+    border-width: 2px;
+    cursor: pointer;
+    transition:
+      transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 140ms ease,
+      border-color 140ms ease;
+    position: relative;
+  }
+
+  .duo-node:hover {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+
+  .duo-node:active {
+    transform: scale(0.94);
+  }
+}
+
+/* Focused compositor-only animations */
+@keyframes hw-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes hw-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(10deg); }
+  75% { transform: rotate(-7deg); }
+}
+
+@keyframes hw-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+@keyframes hw-bounce-pop {
+  0% { transform: translateY(4px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes hw-reed-vibrate {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-1.5px); }
+  50% { transform: translateY(1.5px); }
+  75% { transform: translateY(-1px); }
+}
+
+@keyframes hw-air-up {
+  0% { transform: translateY(4px); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translateY(-6px); opacity: 0; }
+}
+
+@keyframes hw-air-down {
+  0% { transform: translateY(-6px); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: translateY(4px); opacity: 0; }
+}
+
+@keyframes hw-pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.65; }
+  50% { transform: scale(1.12); opacity: 0.2; }
+}
+
+@keyframes hw-note-rise {
+  0% { transform: translateY(0) scale(0.94); opacity: 1; }
+  100% { transform: translateY(-36px) scale(1.08); opacity: 0; }
+}
+
+@keyframes hw-bar-pulse {
+  0%, 100% { transform: translateY(0px); opacity: 0.55; }
+  50% { transform: translateY(-7px); opacity: 1; }
+}
+
+.animate-hw-float { animation: hw-float 3s ease-in-out infinite; }
+.animate-hw-wave { transform-origin: 70% 80%; animation: hw-wave 1.9s ease-in-out infinite; }
+.animate-hw-wiggle:hover { animation: hw-wiggle 260ms ease-in-out; }
+.animate-hw-pop { animation: hw-bounce-pop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-hw-note-rise { animation: hw-note-rise 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-hw-reed { animation: hw-reed-vibrate 120ms linear infinite; }
+.animate-hw-air-up { animation: hw-air-up 520ms ease-out infinite; }
+.animate-hw-air-down { animation: hw-air-down 520ms ease-out infinite; }
+.animate-duo-ring { animation: hw-pulse-ring 2.2s ease-in-out infinite; }
+.animate-hw-bar { animation: hw-bar-pulse 0.85s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hw-float,
+  .animate-hw-wave,
+  .animate-hw-wiggle:hover,
+  .animate-hw-pop,
+  .animate-hw-note-rise,
+  .animate-hw-reed,
+  .animate-hw-air-up,
+  .animate-hw-air-down,
+  .animate-duo-ring,
+  .animate-hw-bar {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+.reduced-motion .animate-hw-float,
+.reduced-motion .animate-hw-wave,
+.reduced-motion .animate-hw-wiggle:hover,
+.reduced-motion .animate-hw-pop,
+.reduced-motion .animate-hw-note-rise,
+.reduced-motion .animate-hw-reed,
+.reduced-motion .animate-hw-air-up,
+.reduced-motion .animate-hw-air-down,
+.reduced-motion .animate-duo-ring,
+.reduced-motion .animate-hw-bar {
+  animation: none !important;
+}
+
+.large-text { font-size: 112%; }
+.high-contrast { --hw-border: var(--hw-ink-outline); }
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: 10px 16px;
+  background-color: var(--hw-primary);
+  color: var(--hw-primary-ink);
+  border: 1.5px solid var(--hw-border-lip);
+  border-radius: 14px;
+  font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  transform: translateY(-140%);
+  transition: transform 120ms ease;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+@media print {
+  header, aside, footer, nav, .no-print { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; background-image: none !important; }
+  main { max-width: 100% !important; padding: 0 !important; }
+  .print-sheet {
+    border: 1px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-inside: avoid;
+  }
+  .print-sheet * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+}

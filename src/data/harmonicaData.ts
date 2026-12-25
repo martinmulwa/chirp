@@ -1,0 +1,805 @@
+// Developed by MULWA
+import type {
+  AchievementDef,
+  BreathDirection,
+  CourseInfo,
+  HarmonicaFinish,
+  HarmonicaHoleInfo,
+  LevelInfo,
+  MascotOutfit,
+  StickerItem,
+  WorldTheme,
+} from '../types';
+
+/**
+ * Standard 10-hole Richter-tuned diatonic harmonica in the Key of C.
+ * Note: Holes 7 through 10 reverse the breath direction so that Draw is lower than Blow.
+ */
+export const HARMONICA_HOLES: HarmonicaHoleInfo[] = [
+  {
+    hole: 1,
+    blowNote: 'C4',
+    blowLabel: 'C',
+    blowFreq: 261.63,
+    blowColor: '#008e9b',
+    drawNote: 'D4',
+    drawLabel: 'D',
+    drawFreq: 293.66,
+    drawColor: '#e04d3c',
+    octaveZone: 'low',
+    beginnerTip: 'Keep your jaw relaxed and breathe gently like a soft sigh.',
+  },
+  {
+    hole: 2,
+    blowNote: 'E4',
+    blowLabel: 'E',
+    blowFreq: 329.63,
+    blowColor: '#1f9d6b',
+    drawNote: 'G4',
+    drawLabel: 'G',
+    drawFreq: 392.0,
+    drawColor: '#e06d1d',
+    octaveZone: 'low',
+    beginnerTip: '2 Draw shares the exact same pitch (G4) as 3 Blow!',
+  },
+  {
+    hole: 3,
+    blowNote: 'G4',
+    blowLabel: 'G',
+    blowFreq: 392.0,
+    blowColor: '#f0ad18',
+    drawNote: 'B4',
+    drawLabel: 'B',
+    drawFreq: 493.88,
+    drawColor: '#d44d82',
+    octaveZone: 'low',
+    beginnerTip: 'Gentle air makes the low notes ring warm and steady.',
+  },
+  {
+    hole: 4,
+    blowNote: 'C5',
+    blowLabel: 'C',
+    blowFreq: 523.25,
+    blowColor: '#008e9b',
+    drawNote: 'D5',
+    drawLabel: 'D',
+    drawFreq: 587.33,
+    drawColor: '#e04d3c',
+    octaveZone: 'mid',
+    beginnerTip: 'Hole 4 is the best starting home for beginners!',
+  },
+  {
+    hole: 5,
+    blowNote: 'E5',
+    blowLabel: 'E',
+    blowFreq: 659.25,
+    blowColor: '#1f9d6b',
+    drawNote: 'F5',
+    drawLabel: 'F',
+    drawFreq: 698.46,
+    drawColor: '#6c55c9',
+    octaveZone: 'mid',
+    beginnerTip: 'The middle octave gives you the complete Do-Re-Mi major scale.',
+  },
+  {
+    hole: 6,
+    blowNote: 'G5',
+    blowLabel: 'G',
+    blowFreq: 783.99,
+    blowColor: '#f0ad18',
+    drawNote: 'A5',
+    drawLabel: 'A',
+    drawFreq: 880.0,
+    drawColor: '#e06d1d',
+    octaveZone: 'mid',
+    beginnerTip: '6 Blow to 6 Draw climbs smoothly from Sol to La.',
+  },
+  {
+    hole: 7,
+    blowNote: 'C6',
+    blowLabel: 'C',
+    blowFreq: 1046.5,
+    blowColor: '#008e9b',
+    drawNote: 'B5',
+    drawLabel: 'B',
+    drawFreq: 987.77,
+    drawColor: '#d44d82',
+    octaveZone: 'high',
+    beginnerTip: 'Surprise! Starting at hole 7, Draw is lower than Blow.',
+  },
+  {
+    hole: 8,
+    blowNote: 'E6',
+    blowLabel: 'E',
+    blowFreq: 1318.51,
+    blowColor: '#1f9d6b',
+    drawNote: 'D6',
+    drawLabel: 'D',
+    drawFreq: 1174.66,
+    drawColor: '#e04d3c',
+    octaveZone: 'high',
+    beginnerTip: 'Use a very tiny, light puff for bright high notes.',
+  },
+  {
+    hole: 9,
+    blowNote: 'G6',
+    blowLabel: 'G',
+    blowFreq: 1567.98,
+    blowColor: '#f0ad18',
+    drawNote: 'F6',
+    drawLabel: 'F',
+    drawFreq: 1396.91,
+    drawColor: '#6c55c9',
+    octaveZone: 'high',
+    beginnerTip: 'Keep your lips soft and open for sparkling treble notes.',
+  },
+  {
+    hole: 10,
+    blowNote: 'C7',
+    blowLabel: 'C',
+    blowFreq: 2093.0,
+    blowColor: '#008e9b',
+    drawNote: 'A6',
+    drawLabel: 'A',
+    drawFreq: 1760.0,
+    drawColor: '#e06d1d',
+    octaveZone: 'high',
+    beginnerTip: 'The highest note on the harmonica — bright like a tiny whistle!',
+  },
+];
+
+export const KEYBOARD_HOLE_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+
+export const SOLFA_MAP: Record<string, { solfa: string; handCue: string; degree: number; color: string }> = {
+  C: { solfa: 'Do', handCue: 'Closed fist near tummy', degree: 1, color: '#008e9b' },
+  D: { solfa: 'Re', handCue: 'Slanted flat hand rising', degree: 2, color: '#e04d3c' },
+  E: { solfa: 'Mi', handCue: 'Flat hand level at chest', degree: 3, color: '#1f9d6b' },
+  F: { solfa: 'Fa', handCue: 'Thumb pointing down', degree: 4, color: '#6c55c9' },
+  G: { solfa: 'Sol', handCue: 'Open palm facing yourself', degree: 5, color: '#f0ad18' },
+  A: { solfa: 'La', handCue: 'Drooping arched fingers', degree: 6, color: '#e06d1d' },
+  B: { solfa: 'Ti', handCue: 'Pointer finger aiming up', degree: 7, color: '#d44d82' },
+};
+
+export const PENTATONIC_LABELS = ['C', 'D', 'E', 'G', 'A'];
+
+const NOTE_SEMITONES: Record<string, number> = {
+  C: 0,
+  D: 2,
+  E: 4,
+  F: 5,
+  G: 7,
+  A: 9,
+  B: 11,
+};
+
+export function getSolfa(noteLabel: string): string {
+  return SOLFA_MAP[noteLabel]?.solfa ?? noteLabel;
+}
+
+export function isPentatonic(noteLabel: string): boolean {
+  return PENTATONIC_LABELS.includes(noteLabel);
+}
+
+/**
+ * Returns standard MIDI note number (e.g. C4 = 60, C5 = 72, A4 = 69).
+ */
+export function getNoteMidi(noteName: string): number {
+  const letter = noteName.charAt(0).toUpperCase();
+  const octave = Number(noteName.slice(1));
+  const semitone = NOTE_SEMITONES[letter] ?? 0;
+  return (octave + 1) * 12 + semitone;
+}
+
+/**
+ * Returns diatonic staff step offset relative to C4 (Middle C = 0, D4 = 1, E4 = 2, ...).
+ */
+const DIATONIC_ORDER = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+export function getStaffStep(noteName: string): number {
+  const letter = noteName.charAt(0).toUpperCase();
+  const octave = Number(noteName.slice(1));
+  const idx = DIATONIC_ORDER.indexOf(letter);
+  return (octave - 4) * 7 + (idx === -1 ? 0 : idx);
+}
+
+export function getHoleInfo(hole: number): HarmonicaHoleInfo {
+  const clamped = Math.max(1, Math.min(10, Math.round(hole)));
+  return HARMONICA_HOLES[clamped - 1];
+}
+
+export function getNoteDetails(hole: number, direction: BreathDirection) {
+  const info = getHoleInfo(hole);
+  if (direction === 'blow') {
+    return {
+      hole: info.hole,
+      direction,
+      note: info.blowNote,
+      label: info.blowLabel,
+      solfa: getSolfa(info.blowLabel),
+      midi: getNoteMidi(info.blowNote),
+      staffStep: getStaffStep(info.blowNote),
+      freq: info.blowFreq,
+      color: info.blowColor,
+      symbol: '↑',
+      tab: `+${info.hole}`,
+    };
+  }
+  return {
+    hole: info.hole,
+    direction,
+    note: info.drawNote,
+    label: info.drawLabel,
+    solfa: getSolfa(info.drawLabel),
+    midi: getNoteMidi(info.drawNote),
+    staffStep: getStaffStep(info.drawNote),
+    freq: info.drawFreq,
+    color: info.drawColor,
+    symbol: '↓',
+    tab: `-${info.hole}`,
+  };
+}
+
+export const COURSES: CourseInfo[] = [
+  {
+    id: 'first-breaths',
+    order: 1,
+    title: 'First Breaths',
+    shortTitle: 'Beginner',
+    tier: 'Beginner',
+    description: 'Hold your harp comfortably, isolate crisp single notes, feel steady beats, echo melodies by ear, and read your first songs.',
+    theoryFocus: 'Pulse, Pitch Contour, Solfège, Staff & Ear Echo',
+    accent: '#ff6fa3',
+    softBg: 'var(--hw-pink-soft)',
+    inkColor: 'var(--hw-draw-ink)',
+    unitLevels: [1, 2, 3, 4, 5],
+  },
+  {
+    id: 'melody-maker',
+    order: 2,
+    title: 'Melody Maker',
+    shortTitle: 'Elementary',
+    tier: 'Elementary',
+    description: 'Unlock the C major scale, bright chords, arpeggios, intervals, dynamics, the flipped upper octave, pentatonic jamming, and steady rhythmic chugging.',
+    theoryFocus: 'Major Scales, Intervals, Triads, Arpeggios & Groove',
+    accent: '#2f80ed',
+    softBg: 'var(--hw-blow-soft)',
+    inkColor: 'var(--hw-blow-ink)',
+    unitLevels: [6, 7, 8, 9, 10],
+  },
+  {
+    id: 'blues-expression',
+    order: 3,
+    title: 'Blues & Expression',
+    shortTitle: 'Intermediate',
+    tier: 'Intermediate',
+    description: 'Master tongue blocking, slaps & pulls, octave splits, hand wah-wah, draw & blow bends, 2nd position cross harp, turnarounds, and 12-bar blues soloing.',
+    theoryFocus: 'Circle of Fifths, Blue Notes, Guide Tones & I–IV–V',
+    accent: '#ffb703',
+    softBg: 'var(--hw-sun-soft)',
+    inkColor: 'var(--hw-sun-ink)',
+    unitLevels: [11, 12, 13, 14, 15],
+  },
+  {
+    id: 'master-musician',
+    order: 4,
+    title: 'Master Musician',
+    shortTitle: 'Expert',
+    tier: 'Expert',
+    description: 'Explore minor & modal positions, overblows & chromaticism, ii–V–I jazz lines, circular air stamina, reed gapping, fast splits, and live stage craft.',
+    theoryFocus: 'Modes, ii–V–I Harmony, Chromaticism & Live Form',
+    accent: '#8b5cf6',
+    softBg: 'var(--hw-lav-soft)',
+    inkColor: 'var(--hw-lav-ink)',
+    unitLevels: [16, 17, 18, 19, 20],
+  },
+];
+
+export const LEVEL_INFOS: LevelInfo[] = [
+  // Course 1: First Breaths (Beginner — Units 1–5)
+  {
+    level: 1,
+    courseId: 'first-breaths',
+    title: 'Meet Your Harp',
+    subtitle: 'Posture, anatomy, gentle breath & care',
+    theoryBadge: 'Sound & Breath',
+    color: '#ff6fa3',
+    landmark: 'Sound Meadow',
+    worldId: 'music-garden',
+  },
+  {
+    level: 2,
+    courseId: 'first-breaths',
+    title: 'Clean Single Notes',
+    subtitle: 'Pucker shape, landmarks & steady pulse',
+    theoryBadge: 'Rhythm Ta & Ti-Ti',
+    color: '#ff8a4c',
+    landmark: 'Breeze Hill',
+    worldId: 'music-garden',
+  },
+  {
+    level: 3,
+    courseId: 'first-breaths',
+    title: 'First Melodies & Reading',
+    subtitle: 'High/low pitch, staff, solfège & classic tunes',
+    theoryBadge: 'Staff & Do–Re–Mi',
+    color: '#10b981',
+    landmark: 'Melody Cove',
+    worldId: 'melody-island',
+  },
+  {
+    level: 4,
+    courseId: 'first-breaths',
+    title: 'Ear, Breath & Phrasing',
+    subtitle: 'Suzuki echo listening, arcs & mini call-response',
+    theoryBadge: 'Audiation & Phrasing',
+    color: '#2f80ed',
+    landmark: 'Echo Garden',
+    worldId: 'melody-island',
+  },
+  {
+    level: 5,
+    courseId: 'first-breaths',
+    title: 'First Real Songs & Breath Games',
+    subtitle: 'Long tones, vocal echo, dynamics & 3-note improv',
+    theoryBadge: 'Story & Limitation',
+    color: '#8b5cf6',
+    landmark: 'Chirp Gazebo',
+    worldId: 'melody-island',
+  },
+
+  // Course 2: Melody Maker (Elementary — Units 6–10)
+  {
+    level: 6,
+    courseId: 'melody-maker',
+    title: 'Major Scale & Intervals',
+    subtitle: 'C major ladder, leaps & crisp articulation',
+    theoryBadge: 'W-W-H Formula',
+    color: '#2f80ed',
+    landmark: 'Rainbow Stage',
+    worldId: 'rainbow-studio',
+  },
+  {
+    level: 7,
+    courseId: 'melody-maker',
+    title: 'Chords, Harmony & Rhythm',
+    subtitle: 'Blow/Draw triads, waltz meter & dynamics',
+    theoryBadge: 'Triads & p / f',
+    color: '#8b5cf6',
+    landmark: 'Echo Terrace',
+    worldId: 'rainbow-studio',
+  },
+  {
+    level: 8,
+    courseId: 'melody-maker',
+    title: 'Upper Octave & Pentatonic Jam',
+    subtitle: 'Hole 7–10 flip, train beat & composing',
+    theoryBadge: 'Pentatonic Scale',
+    color: '#10b981',
+    landmark: 'Skyline Bridge',
+    worldId: 'melody-island',
+  },
+  {
+    level: 9,
+    courseId: 'melody-maker',
+    title: 'Rhythm Chugging & Groove',
+    subtitle: 'Train ostinatos, syncopation & horn punches',
+    theoryBadge: 'Subdivisions & Accent',
+    color: '#ff8a4c',
+    landmark: 'Rhythm Depot',
+    worldId: 'rainbow-studio',
+  },
+  {
+    level: 10,
+    courseId: 'melody-maker',
+    title: 'Arpeggios, Intervals & Songwriting',
+    subtitle: '3-octave triads, thirds/sixths & 4-bar phrases',
+    theoryBadge: 'Chord Tones & Form',
+    color: '#ff6fa3',
+    landmark: 'Songbird Square',
+    worldId: 'rainbow-studio',
+  },
+
+  // Course 3: Blues & Expression (Intermediate — Units 11–15)
+  {
+    level: 11,
+    courseId: 'blues-expression',
+    title: 'Tongue Blocking & Tone Tricks',
+    subtitle: 'Slaps, octaves, hand wah-wah & vibrato',
+    theoryBadge: 'Timbre & Texture',
+    color: '#ffb703',
+    landmark: 'Porch Session',
+    worldId: 'space-jam',
+  },
+  {
+    level: 12,
+    courseId: 'blues-expression',
+    title: 'Art of Pitch Bending',
+    subtitle: 'Vowel shapes, draw bends 1–6 & blow bends 8–10',
+    theoryBadge: 'Microtones & Semitones',
+    color: '#ff8a4c',
+    landmark: 'Bend Valley',
+    worldId: 'space-jam',
+  },
+  {
+    level: 13,
+    courseId: 'blues-expression',
+    title: '2nd Position & 12-Bar Blues',
+    subtitle: 'Cross harp in G, warbles & blues soloing',
+    theoryBadge: 'I–IV–V & Blues Scale',
+    color: '#ff5a7e',
+    landmark: 'Crossroads Club',
+    worldId: 'space-jam',
+  },
+  {
+    level: 14,
+    courseId: 'blues-expression',
+    title: 'Turnarounds & Blues Solos',
+    subtitle: '12-bar roadmap, box patterns & storytelling',
+    theoryBadge: 'Form & Tension',
+    color: '#d44d82',
+    landmark: 'Midnight Stage',
+    worldId: 'space-jam',
+  },
+  {
+    level: 15,
+    courseId: 'blues-expression',
+    title: 'Tongue Block Groove & Jam Craft',
+    subtitle: 'T–K attacks, slap/pull, octave jumps & 3-note solos',
+    theoryBadge: 'Articulation & Guide Tones',
+    color: '#10b981',
+    landmark: 'Juke Joint Hall',
+    worldId: 'space-jam',
+  },
+
+  // Course 4: Master Musician (Expert — Units 16–20)
+  {
+    level: 16,
+    courseId: 'master-musician',
+    title: 'Minor & Modal Positions',
+    subtitle: '3rd Dorian, 4th minor, 5th & 12th Lydian',
+    theoryBadge: 'Modes & Relative Keys',
+    color: '#8b5cf6',
+    landmark: 'Modal Observatory',
+    worldId: 'underwater-orchestra',
+  },
+  {
+    level: 17,
+    courseId: 'master-musician',
+    title: 'Overblows & Chromaticism',
+    subtitle: '6OB, 4OB, 5OB, overdraws & reed gapping',
+    theoryBadge: 'All 12 Semitones',
+    color: '#2f80ed',
+    landmark: 'Chromatic Spire',
+    worldId: 'underwater-orchestra',
+  },
+  {
+    level: 18,
+    courseId: 'master-musician',
+    title: 'Genre Mastery & Stage Craft',
+    subtitle: 'Chicago blues, folk, jazz guide tones & solos',
+    theoryBadge: 'Jazz Harmony & Form',
+    color: '#d44d82',
+    landmark: 'Coral Concert Hall',
+    worldId: 'underwater-orchestra',
+  },
+  {
+    level: 19,
+    courseId: 'master-musician',
+    title: 'Virtuoso Setup & Live Performance',
+    subtitle: 'Reed gapping, fast splits, modulation & mic tone',
+    theoryBadge: 'Acoustics & Mastery',
+    color: '#10b981',
+    landmark: 'Grand Amp Theater',
+    worldId: 'underwater-orchestra',
+  },
+  {
+    level: 20,
+    courseId: 'master-musician',
+    title: 'Jazz Lines, Circular Air & Finale',
+    subtitle: 'Box air etude, ii–V–I mapping, self-duets & concert bow',
+    theoryBadge: 'Improvisation & Stamina',
+    color: '#ffb703',
+    landmark: 'Golden Conservatory',
+    worldId: 'underwater-orchestra',
+  },
+];
+
+export const HARMONICA_FINISHES: HarmonicaFinish[] = [
+  {
+    id: 'classic-pearwood',
+    name: 'Classic Pearwood',
+    description: 'Warm wooden comb with bright silver covers.',
+    combColor: '#b9693a',
+    coverTint: '#e8edf2',
+    coverMetalness: 0.92,
+    coverRoughness: 0.2,
+    accentColor: '#d9a441',
+    unlockStars: 0,
+  },
+  {
+    id: 'coral-pop',
+    name: 'Coral Pop',
+    description: 'Cheerful coral comb with satin silver plates.',
+    combColor: '#e55947',
+    coverTint: '#f5f2ed',
+    coverMetalness: 0.88,
+    coverRoughness: 0.24,
+    accentColor: '#f5b82e',
+    unlockStars: 2,
+  },
+  {
+    id: 'mint-cloud',
+    name: 'Mint Cloud',
+    description: 'Fresh mint comb with cool brushed chrome.',
+    combColor: '#2eb086',
+    coverTint: '#e4f0ee',
+    coverMetalness: 0.9,
+    coverRoughness: 0.22,
+    accentColor: '#1f2440',
+    unlockStars: 5,
+  },
+  {
+    id: 'sky-sailor',
+    name: 'Sky Sailor',
+    description: 'Ocean blue comb with bright nautical brass.',
+    combColor: '#2e88b8',
+    coverTint: '#e9f2f7',
+    coverMetalness: 0.92,
+    coverRoughness: 0.18,
+    accentColor: '#f0ad18',
+    unlockStars: 9,
+  },
+  {
+    id: 'starlight-gold',
+    name: 'Starlight Gold',
+    description: 'Deep indigo comb with warm golden covers.',
+    combColor: '#28305a',
+    coverTint: '#f0c85b',
+    coverMetalness: 0.95,
+    coverRoughness: 0.16,
+    accentColor: '#ff9852',
+    unlockStars: 14,
+  },
+  {
+    id: 'berry-jam',
+    name: 'Berry Jam',
+    description: 'Playful berry pink comb with champagne metal.',
+    combColor: '#cf4e87',
+    coverTint: '#f2e0d4',
+    coverMetalness: 0.88,
+    coverRoughness: 0.22,
+    accentColor: '#6c55c9',
+    unlockStars: 20,
+  },
+];
+
+export const WORLD_THEMES: WorldTheme[] = [
+  {
+    id: 'music-garden',
+    name: 'Music Garden',
+    shortDesc: 'Sunny blossoms swaying beside your harmonica',
+    accent: '#1f9d6b',
+    lightBgHex: '#e7f7ef',
+    darkBgHex: '#122923',
+    fogLightHex: '#e7f7ef',
+    fogDarkHex: '#122923',
+    unlockStars: 0,
+  },
+  {
+    id: 'melody-island',
+    name: 'Melody Island',
+    shortDesc: 'A cheerful sea breeze and floating island stage',
+    accent: '#008e9b',
+    lightBgHex: '#dff2f8',
+    darkBgHex: '#10253a',
+    fogLightHex: '#dff2f8',
+    fogDarkHex: '#10253a',
+    unlockStars: 0,
+  },
+  {
+    id: 'rainbow-studio',
+    name: 'Rainbow Studio',
+    shortDesc: 'Bright acoustic blocks and warm stage lights',
+    accent: '#e06d1d',
+    lightBgHex: '#fff0e0',
+    darkBgHex: '#251930',
+    fogLightHex: '#fff0e0',
+    fogDarkHex: '#251930',
+    unlockStars: 4,
+  },
+  {
+    id: 'space-jam',
+    name: 'Space Jam',
+    shortDesc: 'Twinkling note stars and a tiny ringed planet',
+    accent: '#6c55c9',
+    lightBgHex: '#e7e5fb',
+    darkBgHex: '#11142c',
+    fogLightHex: '#e7e5fb',
+    fogDarkHex: '#11142c',
+    unlockStars: 8,
+  },
+  {
+    id: 'underwater-orchestra',
+    name: 'Underwater Orchestra',
+    shortDesc: 'Bubbles rising through a calm coral lagoon',
+    accent: '#d44d82',
+    lightBgHex: '#dcf1f5',
+    darkBgHex: '#0d2230',
+    fogLightHex: '#dcf1f5',
+    fogDarkHex: '#0d2230',
+    unlockStars: 12,
+  },
+];
+
+export const MASCOT_OUTFITS: MascotOutfit[] = [
+  { id: 'none', name: 'Classic Chirp', unlockStars: 0 },
+  { id: 'bow-tie', name: 'Bow Tie', unlockStars: 2 },
+  { id: 'flower-garland', name: 'Flower Crown', unlockStars: 5 },
+  { id: 'captain-hat', name: 'Captain Hat', unlockStars: 10 },
+  { id: 'studio-headphones', name: 'Headphones', unlockStars: 15 },
+  { id: 'star-crown', name: 'Star Crown', unlockStars: 22 },
+];
+
+export const LEARNER_RANKS: { id: string; title: string; minXp: number; color: string }[] = [
+  { id: 'first-breath', title: 'First Breath', minXp: 0, color: '#008e9b' },
+  { id: 'reed-explorer', title: 'Reed Explorer', minXp: 120, color: '#1f9d6b' },
+  { id: 'melody-maker', title: 'Melody Maker', minXp: 300, color: '#e06d1d' },
+  { id: 'rhythm-keeper', title: 'Rhythm Keeper', minXp: 550, color: '#e04d3c' },
+  { id: 'songbook-star', title: 'Songbook Star', minXp: 850, color: '#d44d82' },
+  { id: 'ear-master', title: 'Ear Master', minXp: 1250, color: '#6c55c9' },
+  { id: 'stage-player', title: 'Stage Player', minXp: 1750, color: '#008e9b' },
+  { id: 'harmonica-hero', title: 'Harmonica Hero', minXp: 2400, color: '#f0ad18' },
+];
+
+export const STICKER_ITEMS: StickerItem[] = [
+  { id: 'first-spark', name: 'First Note', color: '#f0ad18', unlockRule: 'Earn 1 star', unlockStars: 1 },
+  { id: 'breeze-badge', name: 'Soft Breeze', color: '#008e9b', unlockRule: 'Earn 3 stars', unlockStars: 3 },
+  { id: 'coral-note', name: 'Coral Note', color: '#e04d3c', unlockRule: 'Earn 6 stars', unlockStars: 6 },
+  { id: 'meadow-bloom', name: 'Garden Bloom', color: '#1f9d6b', unlockRule: 'Earn 10 stars', unlockStars: 10 },
+  { id: 'tempo-drum', name: 'Tempo Drum', color: '#6c55c9', unlockRule: 'Earn 15 stars', unlockStars: 15 },
+  { id: 'galaxy-clef', name: 'Starlight Note', color: '#d44d82', unlockRule: 'Earn 22 stars', unlockStars: 22 },
+  { id: 'brass-reed', name: 'Brass Reed', color: '#e06d1d', unlockRule: 'Earn 32 stars', unlockStars: 32 },
+  { id: 'gold-crown', name: 'Golden Crest', color: '#f0ad18', unlockRule: 'Earn 45 stars', unlockStars: 45 },
+];
+
+export const ACHIEVEMENTS: AchievementDef[] = [
+  {
+    id: 'first-note',
+    title: 'First Note',
+    description: 'Play your very first note on the harmonica.',
+    color: '#008e9b',
+    icon: 'note',
+  },
+  {
+    id: 'fifty-notes',
+    title: 'Warming Up',
+    description: 'Play 50 notes on the harmonica.',
+    color: '#00a6c7',
+    icon: 'wind',
+  },
+  {
+    id: 'note-master-250',
+    title: 'Brass Voice',
+    description: 'Play 250 notes across practice and songs.',
+    color: '#e06d1d',
+    icon: 'zap',
+  },
+  {
+    id: 'explorer',
+    title: 'Full Range',
+    description: 'Try all 10 holes from low 1 to high 10.',
+    color: '#1f9d6b',
+    icon: 'compass',
+  },
+  {
+    id: 'breath-balance',
+    title: 'Breath Balance',
+    description: 'Play at least 5 Blow notes and 5 Draw notes.',
+    color: '#e04d3c',
+    icon: 'wind',
+  },
+  {
+    id: 'first-lesson',
+    title: 'Lesson Starter',
+    description: 'Finish your first guided lesson.',
+    color: '#f0ad18',
+    icon: 'book',
+  },
+  {
+    id: 'world-traveler',
+    title: 'Island Hopper',
+    description: 'Complete 6 lessons across the learning map.',
+    color: '#008e9b',
+    icon: 'globe',
+  },
+  {
+    id: 'halfway-scholar',
+    title: 'Halfway Musician',
+    description: 'Complete 15 lessons on the learning map.',
+    color: '#6c55c9',
+    icon: 'layers',
+  },
+  {
+    id: 'curriculum-grad',
+    title: 'Full Graduate',
+    description: 'Complete 30 lessons across the Chirp courses.',
+    color: '#f0ad18',
+    icon: 'award',
+  },
+  {
+    id: 'first-song',
+    title: 'First Melody',
+    description: 'Complete a song in Practice or Play-along mode.',
+    color: '#d44d82',
+    icon: 'music',
+  },
+  {
+    id: 'song-trio',
+    title: 'Mini Concert',
+    description: 'Learn 5 different songs from the songbook.',
+    color: '#e04d3c',
+    icon: 'music',
+  },
+  {
+    id: 'songbook-star',
+    title: 'Songbook Star',
+    description: 'Learn 10 songs from the songbook.',
+    color: '#f0ad18',
+    icon: 'star',
+  },
+  {
+    id: 'drill-champion',
+    title: 'Drill Starter',
+    description: 'Finish 3 guided practice drills.',
+    color: '#1f9d6b',
+    icon: 'target',
+  },
+  {
+    id: 'drill-builder',
+    title: 'Steady Hands',
+    description: 'Finish 10 guided practice drills.',
+    color: '#008e9b',
+    icon: 'target',
+  },
+  {
+    id: 'drill-master',
+    title: 'Practice Pro',
+    description: 'Complete 20 guided practice drills.',
+    color: '#6c55c9',
+    icon: 'trophy',
+  },
+  {
+    id: 'rhythm-keeper',
+    title: 'Rhythm Keeper',
+    description: 'Win a round of Rhythm Tap.',
+    color: '#e06d1d',
+    icon: 'drum',
+  },
+  {
+    id: 'memory-star',
+    title: 'Memory Star',
+    description: 'Repeat a melody from memory without peeking.',
+    color: '#6c55c9',
+    icon: 'brain',
+  },
+  {
+    id: 'theory-explorer',
+    title: 'Theory Explorer',
+    description: 'Win a music theory or staff-reading exercise.',
+    color: '#008e9b',
+    icon: 'headphones',
+  },
+  {
+    id: 'streak-three',
+    title: '3-Day Streak',
+    description: 'Practice on 3 calendar days in a row.',
+    color: '#e04d3c',
+    icon: 'flame',
+  },
+  {
+    id: 'star-collector-30',
+    title: 'Star Collector',
+    description: 'Collect 30 total stars across lessons, drills, and songs.',
+    color: '#f0ad18',
+    icon: 'star',
+  },
+];

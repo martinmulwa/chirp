@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Chirp — Learn Harmonica &amp; Music Theory</title>
+    <meta
+      name="description"
+      content="Learn music theory and master the 10-hole C diatonic harmonica from beginner to expert with 100 interactive lessons, 80 drills, 60 tricks, and 22 classic songs."
+    />
+    <meta name="application-name" content="Chirp" />
+    <meta name="author" content="MULWA" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="harmonica, music theory, C diatonic harmonica, harmonica lessons, learn harmonica, ear training, rhythm, harmonica tabs, Chirp"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chirp" />
+    <meta property="og:title" content="Chirp — Learn Harmonica &amp; Music Theory" />
+    <meta
+      property="og:description"
+      content="4 guided courses, 20 units, 100 interactive lessons, 80 drills, 36 challenges, 60 tricks &amp; tips, and 22 classic songs. Free and private on your device."
+    />
+    <meta property="og:image" content="/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chirp minimalist kawaii songbird mascot waving with a pocket harmonica" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chirp — Learn Harmonica &amp; Music Theory" />
+    <meta
+      name="twitter:description"
+      content="Learn music theory and master the 10-hole C diatonic harmonica from beginner to expert with 100 interactive lessons, 80 drills, 60 tricks, and 22 songs."
+    />
+    <meta name="twitter:image" content="/og-preview.png" />
+    <meta name="twitter:image:alt" content="Chirp minimalist kawaii songbird mascot waving with a pocket harmonica" />
+    <meta name="theme-color" content="#ffe066" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Chirp" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('harmonica-world-progress-v1');
+          var theme = null;
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.settings && (parsed.settings.theme === 'dark' || parsed.settings.theme === 'light')) {
+              theme = parsed.settings.theme;
+            }
+          }
+          if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Chirp",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "MULWA"
+        },
+        "audience": {
+          "@type": "EducationalAudience",
+          "educationalRole": "student"
+        },
+        "description": "Learn music theory and master the 10-hole C diatonic harmonica from beginner to expert with 4 courses, 20 units, 100 interactive lessons, 80 drills, 36 challenges, 60 tricks & tips, and 22 classic songs.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div
+        style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:'Fredoka',system-ui,sans-serif;background:#fdf9ed"
+      >
+        <svg width="58" height="58" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M21 14 C18.8 8.5 23.6 5.2 26.2 9.4 C28.2 7.2 31.8 9.2 29.2 13.6 Z" fill="#74c7ff" stroke="#24283e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 12.8 C14 12.8 8.2 21.6 8.2 30.8 C8.2 39.2 14.8 43 24 43 C33.2 43 39.8 39.2 39.8 30.8 C39.8 21.6 34 12.8 24 12.8 Z" fill="#ffe066" stroke="#24283e" stroke-width="2.6" stroke-linejoin="round" />
+          <circle cx="17.2" cy="26.5" r="2.5" fill="#24283e" />
+          <circle cx="18" cy="25.6" r="0.8" fill="#ffffff" />
+          <circle cx="30.8" cy="26.5" r="2.5" fill="#24283e" />
+          <circle cx="31.6" cy="25.6" r="0.8" fill="#ffffff" />
+          <ellipse cx="13.8" cy="31" rx="3.4" ry="2" fill="#ff99ac" opacity="0.88" />
+          <ellipse cx="34.2" cy="31" rx="3.4" ry="2" fill="#ff99ac" opacity="0.88" />
+          <ellipse cx="24" cy="29.4" rx="3.4" ry="2.6" fill="#ff9f43" stroke="#24283e" stroke-width="2" />
+          <path d="M21.8 29.8 Q24 31.3 26.2 29.8" stroke="#24283e" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        </svg>
+        <span style="font-size:22px;font-weight:700;color:#24283e">Ch<span style="color:#1d6fe8">i</span>rp</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

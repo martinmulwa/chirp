@@ -1,0 +1,6 @@
+{
+  "name": "Chirp",
+  "description": "Learn music theory and master the 10-hole C diatonic harmonica from complete beginner to expert with 4 courses, 20 units, 100 interactive lessons, 80 drills, 36 challenges, 60 tricks & tips, 22 classic songs, and a minimalist kawaii chibi songbird guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
